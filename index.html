@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>임재헌 - ETF 상품전략 전문가</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+    <!-- Profile Photo Modal -->
+    <div id="photo-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-9999 flex items-center justify-center p-4 cursor-pointer">
+        <div class="bg-white rounded-lg p-8 relative cursor-default" onclick="event.stopPropagation()">
+            <button id="close-modal" class="absolute top-4 right-4 text-slate-500 hover:text-slate-700 text-3xl font-light">
+                ×
+            </button>
+            <img id="modal-image" src="profile.png" alt="임재헌" class="rounded-lg object-cover" style="width: 280px; height: 280px;">
+        </div>
+    </div>
+
+    <!-- Header / Profile Card -->
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200 backdrop-blur-sm bg-opacity-95">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-start justify-between gap-6">
+                <!-- Profile Photo + Info -->
+                <div class="flex items-start gap-4">
+                    <img
+                        id="profile-photo"
+                        src="profile.png"
+                        alt="임재헌"
+                        class="w-20 h-20 rounded-full object-cover object-top border-2 border-slate-200 cursor-pointer hover:border-slate-400 transition"
+                    >
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">임재헌</h1>
+                        <p class="text-sm text-slate-600">ETF 상품전략부 대리</p>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex gap-3">
+                    <a href="mailto:gjsl1457@gmail.com" class="px-4 py-2 text-sm font-medium text-slate-900 border border-slate-300 rounded-lg hover:bg-slate-50 transition">
+                        문의하기
+                    </a>
+                    <a href="#projects" class="px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition">
+                        포트폴리오
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Experience & About Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Experience -->
+                <section>
+                    <h2 class="text-lg font-bold text-slate-900 mb-4">Experience</h2>
+                    <p class="text-slate-700 leading-relaxed">
+                        신규 ETF를 개발하고 상장하는 일을 합니다. 시장의 기회를 찾아 혁신적인 금융상품을 만들고, 규제 요건을 충족시키며 투자자와 기관에 가치를 전달합니다.
+                    </p>
+                </section>
+
+                <!-- About Me -->
+                <section>
+                    <h2 class="text-lg font-bold text-slate-900 mb-4">About me</h2>
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        ETF 상품전략부에서 대리로 근무 중이며, 신규 상품 개발부터 시장 출시까지 전 과정을 담당합니다. 시장 분석, 상품 설계, 규제 대응, 마케팅 전략까지 폭넓은 경험을 보유하고 있습니다.
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">
+                        항상 시장의 변화를 주시하며 새로운 투자 기회를 발굴하고, 투자자들을 위해 가치 있는 상품을 만드는 것을 목표로 하고 있습니다.
+                    </p>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Skills -->
+                <section>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Skills</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-sm bg-slate-100 text-slate-700 rounded-full">리서치</span>
+                        <span class="px-3 py-1.5 text-sm bg-slate-100 text-slate-700 rounded-full">상품전략</span>
+                        <span class="px-3 py-1.5 text-sm bg-slate-100 text-slate-700 rounded-full">기획</span>
+                        <span class="px-3 py-1.5 text-sm bg-slate-100 text-slate-700 rounded-full">마케팅</span>
+                    </div>
+                </section>
+
+                <!-- Info -->
+                <section>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Info</h3>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <p class="text-slate-500 mb-1">Location</p>
+                            <p class="text-slate-900 font-medium">Seoul, South Korea</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-500 mb-1">Email</p>
+                            <a href="mailto:gjsl1457@gmail.com" class="text-blue-600 hover:underline">
+                                gjsl1457@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Work Areas -->
+                <section>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Areas</h3>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            ETF 상품개발
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            시장분석 및 리서치
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            규제 및 리스크관리
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            이해관계자 관리
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <!-- Case Studies / Projects Section -->
+        <section id="projects">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-900">Case Studies</h2>
+                <a href="#" class="text-sm text-blue-600 hover:underline font-medium">View more →</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Project 1 -->
+                <div class="card-case group">
+                    <div class="mb-4 h-40 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg overflow-hidden relative border border-slate-200">
+                        <img
+                            src="https://images.pexels.com/photos/3962286/pexels-photo-3962286.jpeg?w=400&h=300&fit=crop"
+                            alt="테마형 ETF"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                            loading="lazy"
+                            onerror="this.parentElement.style.background='linear-gradient(to bottom right, rgb(219, 234, 254), rgb(191, 219, 254))'; this.style.display='none';"
+                        >
+                    </div>
+
+                    <h3 class="text-base font-bold text-slate-900 mb-2">테마형 ETF 개발</h3>
+                    <p class="text-slate-600 text-xs mb-3 leading-relaxed">
+                        특정 산업/트렌드에 특화된 ETF 상품 설계 및 출시
+                    </p>
+
+                    <p class="text-xs text-slate-500 mb-3">ETF · 상품전략 · 리서치</p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card-case group">
+                    <div class="mb-4 h-40 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg overflow-hidden relative border border-slate-200">
+                        <img
+                            src="https://images.pexels.com/photos/7974/pexels-photo-7974.jpeg?w=400&h=300&fit=crop"
+                            alt="인덱스 전략"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                            loading="lazy"
+                            onerror="this.parentElement.style.background='linear-gradient(to bottom right, rgb(243, 232, 255), rgb(229, 204, 255))'; this.style.display='none';"
+                        >
+                    </div>
+
+                    <h3 class="text-base font-bold text-slate-900 mb-2">인덱스 기반 전략 개발</h3>
+                    <p class="text-slate-600 text-xs mb-3 leading-relaxed">
+                        자체 개발 인덱스 기반의 고수익 ETF 상품 설계
+                    </p>
+
+                    <p class="text-xs text-slate-500 mb-3">인덱스 · 트레이딩 · 분석</p>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card-case group">
+                    <div class="mb-4 h-40 bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg overflow-hidden relative border border-slate-200">
+                        <img
+                            src="https://images.pexels.com/photos/190537/pexels-photo-190537.jpeg?w=400&h=300&fit=crop"
+                            alt="혁신 상품"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                            loading="lazy"
+                            onerror="this.parentElement.style.background='linear-gradient(to bottom right, rgb(241, 245, 249), rgb(226, 232, 240))'; this.style.display='none';"
+                        >
+                    </div>
+
+                    <h3 class="text-base font-bold text-slate-900 mb-2">국내 최초 혁신 상품</h3>
+                    <p class="text-slate-600 text-xs mb-3 leading-relaxed">
+                        새로운 자산군을 담은 국내 최초 상품 개발 및 상장
+                    </p>
+
+                    <p class="text-xs text-slate-500 mb-3">혁신 · 기획 · 마케팅</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 py-8 mt-16">
+        <div class="max-w-5xl mx-auto px-4 text-center text-slate-500 text-xs">
+            <p>© 2026 임재헌. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
